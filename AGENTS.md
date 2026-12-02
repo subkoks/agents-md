@@ -1,5 +1,7 @@
 # AGENTS.md
 
+Project rules apply within the authorization and safety limits of the personal policy at `~/AGENTS.md`.
+
 ## Cursor Cloud specific instructions
 
 This is a documentation/rules governance repo (no runtime services). The "application" is the set of bash scripts that validate, build, and check drift of canonical rule artifacts.
@@ -8,7 +10,7 @@ This is a documentation/rules governance repo (no runtime services). The "applic
 
 | Action | Command |
 | --- | --- |
-| Full governance pipeline | `make governance-run` |
+| Rebuild generated artifacts and run governance checks | `make governance-run` |
 | Local CI mirror (lint+check+test) | `make ci` |
 | Strict validation + drift | `make check` |
 | Run tests (bats-core) | `make test` |
@@ -25,7 +27,7 @@ This is a documentation/rules governance repo (no runtime services). The "applic
 
 ### Gotchas
 
-- `pre-commit install` requires `git config --unset-all core.hooksPath` first if `core.hooksPath` is set.
+- Inspect `core.hooksPath` before installing pre-commit. Preserve the existing hook path unless hook migration is in scope.
 - shellcheck exclusions used by the project: `-e SC1091 -e SC2155` (see `.pre-commit-config.yaml`).
 - Built artifacts go to `dist/rules/` (gitignored). Always regenerate via `scripts/build-rule-artifacts.sh` rather than editing directly.
 - No language runtime dependencies (no npm/pip/cargo install needed). Only system tools: `bash`, `shellcheck`, `markdownlint-cli2`, `actionlint`, `pre-commit`, `bats` (for `make test`).
